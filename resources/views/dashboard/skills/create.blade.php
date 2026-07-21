@@ -1,0 +1,22 @@
+<x-guest-layout>
+    <h1 class="text-center text-2xl">Add Skills</h1>
+    <form method="POST" action="{{ route('skills.store') }}">
+        @csrf
+        <!-- Title Address -->
+        <div>
+            <x-input-label for="title" :value="__('Title')" />
+            <x-text-input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title')" required
+                autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('title')" class="mt-2" />
+        </div>
+
+
+        <div class="flex items-center justify-center mt-4">
+
+            <x-primary-button class="ms-3">
+                {{ __('Create') }}
+            </x-primary-button>
+            <a href="{{ route('skills.index') }}" class="mx-4">Cancel</a>
+        </div>
+    </form>
+</x-guest-layout>
